@@ -108,10 +108,9 @@ section.ch{padding:84px 0;position:relative}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:14px;transition:border-color .3s,transform .4s var(--ease),background .3s}
 
 /* 01 architect */
-.arch{display:grid;grid-template-columns:.62fr 1.38fr;gap:56px;align-items:end}
-.figure{position:relative;align-self:stretch;min-height:440px;display:flex;align-items:flex-end;justify-content:center}
-.figure::before{content:"";position:absolute;left:8%;right:8%;bottom:0;top:16%;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px 999px 0 0;background:radial-gradient(80% 60% at 50% 30%,var(--glow),transparent 75%)}
-.figure img{position:relative;height:min(520px,70vh);width:auto;max-width:none;transform:translateY(calc(var(--sy,0)*-34px));filter:drop-shadow(0 22px 28px rgba(0,0,0,.5))}
+.arch{display:grid;grid-template-columns:.5fr 1.5fr;gap:52px;align-items:end}
+.figure{position:relative;align-self:end;aspect-ratio:1/1.12;overflow:hidden;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px 999px 14px 14px;background:radial-gradient(80% 60% at 50% 36%,var(--glow),transparent 80%)}
+.figure img{position:absolute;left:50%;bottom:0;width:112%;max-width:none;height:auto;translate:-50% 0;transform-origin:50% 100%;transform:scale(calc(1.03 - var(--sy,0)*.05));transition:transform .5s var(--ease)}
 .arch p{color:var(--mute);font-size:16px;margin-bottom:14px;max-width:66ch}
 .arch p b{color:var(--fg);font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
@@ -149,6 +148,17 @@ section.ch{padding:84px 0;position:relative}
 .pc .unit{color:var(--mute);font-size:13px;margin-top:4px}
 .pc h3{font-size:17px;font-weight:600;margin-top:auto;padding-top:18px;line-height:1.3}
 .pc .more{margin-top:8px;color:var(--acc);font-size:13px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.app{padding:22px;display:flex;flex-direction:column}
+.app:hover{border-color:var(--acc);transform:translateY(-5px)}
+.app .top{display:flex;justify-content:space-between;align-items:center;color:var(--dim)}
+.app .st{color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:999px;padding:3px 10px}
+.app h4{font:400 26px/1.05 var(--disp);letter-spacing:.01em;margin:16px 0 10px}
+.app p{color:var(--mute);font-size:14.5px}
+.app ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px}
+.app li{position:relative;padding-left:18px;font-size:13.5px;color:var(--mute)}
+.app li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--acc)}
+.app .stack{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--dim)}
 .sub{margin:64px 0 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .sub h3{font:400 clamp(28px,3.4vw,42px)/1 var(--disp);letter-spacing:.01em}
 .land{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
@@ -230,9 +240,9 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .sky{-webkit-mask-image:linear-gradient(transparent 40%,#000 62%,#000 88%,transparent);mask-image:linear-gradient(transparent 40%,#000 62%,#000 88%,transparent)}
   .strip{grid-template-columns:repeat(2,1fr)}.strip a{border-bottom:1px solid var(--line)}
   .arch,.land,.cred,.two{grid-template-columns:1fr}
-  .figure{min-height:0}.figure img{height:420px}
+  .figure{width:min(340px,86%);margin-inline:auto}
   .nums{grid-template-columns:repeat(2,1fr)}
-  .proj{grid-template-columns:repeat(2,1fr)}
+  .proj{grid-template-columns:repeat(2,1fr)}.apps{grid-template-columns:1fr}
   .row{grid-template-columns:44px 1fr}.row ul,.row .rc{grid-column:2}
   .job{grid-template-columns:1fr;gap:4px}
   .nav ul{display:none;position:absolute;left:20px;right:20px;top:62px;flex-direction:column;gap:0;background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:8px 18px}
@@ -313,7 +323,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <section class="ch" id="architect"><div class="w">
   <div class="head rv"><span class="no" aria-hidden="true">01</span><div><span class="mono acc">The architect</span><h2>ARCHITECTURE THAT MAKES THE BUSINESS FASTER.</h2></div></div>
   <div class="arch">
-    <div class="figure rv" id="figure"><img src="assets/site/standing-cutout.webp" width="518" height="1425" loading="lazy" alt="Narayana Nagaraju standing in a light grey suit"></div>
+    <div class="figure rv" id="figure"><img src="assets/site/portrait-cutout.webp" width="1254" height="1254" loading="lazy" alt="Portrait of Narayana Nagaraju"></div>
     <div>
       <p class="rv">Head of Technical Architecture at GBM, IBM's strategic partner in the GCC, owning enterprise and integration architecture for a group digital core that serves <b>1,500+ users</b> across 5 GCC countries and 10 legal entities. I lead 10 direct reports and matrix-lead a wider <b>30+ member Digital & IT team</b>.</p>
       <p class="rv">Led a <b>$4M+ transformation</b> from 30+ legacy systems to a clean-core RISE with SAP platform, built the <b>Vista AI program</b> for 1,000+ business users, and owned the architecture behind the <b>SAP Excellence Award 2026</b>.</p>
@@ -337,7 +347,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     <div><span class="mono">AI adoption</span><b><span data-count="1000">1,000</span>+</b><p>business users on the Vista AI program</p></div>
     <div><span class="mono">Simplification</span><b><span data-count="30">30</span>+</b><p>legacy systems retired</p></div>
     <div><span class="mono">Platform</span><b><span data-count="1500">1,500</span>+</b><p>users on the group platform</p></div>
-    <div><span class="mono">Integration</span><b><span data-count="100">100</span>+</b><p>integrations designed and delivered</p></div>
+    <div><span class="mono">Integration</span><b><span data-count="100">100</span>+</b><p>interfaces designed and delivered: IDoc, RosettaNet, API, SFTP</p></div>
     <div><span class="mono">Automation</span><b><span data-count="1000">1,000</span>+</b><p>shipping notices auto-confirmed a month by an AI bot</p></div>
     <div><span class="mono">People</span><b>10 / 30+</b><p>direct reports / Digital & IT team</p></div>
     <div><span class="mono">Footprint</span><b>5 / 10</b><p>GCC countries / legal entities</p></div>
@@ -352,6 +362,21 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <section class="ch" id="work"><div class="w">
   <div class="head rv"><span class="no" aria-hidden="true">04</span><div><span class="mono acc">The work</span><h2>DELIVERED AT GROUP SCALE.</h2></div></div>
   <div class="proj" id="proj"></div>
+  <div class="sub rv"><h3>BUILT WITH MY OWN HANDS.</h3><span class="mono" style="color:var(--dim)">Three internal portals, designed and built end to end</span></div>
+  <div class="apps">
+    <article class="card app rv"><div class="top mono"><span>Portal 01</span><span class="st">In UAT</span></div><h4>ASSET TRACKING PORTAL</h4>
+      <p>The whole life of an IT asset in one place: registration, assignment with employee acknowledgement, returns, transfers, maintenance and exit clearance.</p>
+      <ul><li>40 reports and a management dashboard</li><li>Read-only AI assistant over live data</li><li>Hash-chained audit trail, role-based access, single sign-on</li></ul>
+      <div class="stack mono">Next.js · TypeScript · PostgreSQL</div></article>
+    <article class="card app rv" style="--d:.08s"><div class="top mono"><span>Portal 02</span><span class="st">In UAT</span></div><h4>VENDOR MANAGEMENT PORTAL</h4>
+      <p>Takes a supplier from self-registration and document collection through configurable multi-level approvals, with an integration built for vendor-master creation in SAP S/4HANA.</p>
+      <ul><li>Data-driven workflow engine with a visual editor</li><li>Compliance checks, risk scoring, document expiry tracking</li><li>Governed AI assistant and field-level audit trail</li></ul>
+      <div class="stack mono">FastAPI · React · PostgreSQL</div></article>
+    <article class="card app rv" style="--d:.16s"><div class="top mono"><span>Portal 03</span><span class="st">In build</span></div><h4>APPROVAL AND DELEGATION PORTAL</h4>
+      <p>One place to hand over approval authority across SAP and non-SAP systems: set cover once per system, workflow and period, by form or by a plain-English request.</p>
+      <ul><li>No-overlap rule: never two live delegates on one approval line</li><li>Coverage calendar, phone and tablet ready</li><li>Append-only audit log and encrypted credential vault</li></ul>
+      <div class="stack mono">Next.js · TypeScript · Prisma</div></article>
+  </div>
   <div class="sub rv"><h3>THE DIGITAL CORE, AT A GLANCE.</h3><span class="mono" style="color:var(--dim)">Select a component</span></div>
   <div class="land rv">
     <div class="card dia"><svg viewBox="0 0 900 420" role="img" aria-label="Diagram of the group digital core: S/4HANA on RISE with SAP at the centre, connected to SAP BTP, Integration Suite, Vista AI, SAP CX and Ariba"><g id="wires"></g><g id="nodes"></g></svg></div>
@@ -417,6 +442,7 @@ const XP = [
   { t: "AI & AUTOMATION", i: ["Generative AI & AI Agents", "Intelligent Automation & RPA", "Business Process Automation", "Responsible AI & Governance", "Conversational AI Assistants"] },
   { t: "ARCHITECTURE", i: ["Enterprise Architecture (TOGAF)", "Integration Architecture & APIs", "Target Architecture & Clean Core", "Cloud Migration & Modernisation", "Data Governance", "IAG & Segregation of Duties"] },
   { t: "SAP", i: ["S/4HANA", "RISE with SAP", "SAP BTP · Build · CAP", "Integration Suite · PI/PO", "Joule", "Ariba · MM", "Work Zone · IAG · DMS", "SAP Activate"] },
+  { t: "HANDS-ON BUILD", n: "Applications designed and built end to end, not only specified.", i: ["Next.js · React · TypeScript", "Python · FastAPI", "PostgreSQL", "Microsoft Entra ID single sign-on", "Role-based access & audit trails", "Embedded AI assistants", "SAP OData integration"] },
   { t: "ARCHITECTURE OVERSIGHT", n: "Architecture oversight and governance of dedicated consultants.", i: ["Sales Cloud · CPQ · Emarsys", "SuccessFactors · Concur · Power BI"] }
 ];
 const PROJ = [
@@ -432,10 +458,10 @@ const PROJ = [
     c: "Advance Shipping Notifications arrive in supplier emails and have to be confirmed in SAP.",
     w: "Delivered an AI bot that reads supplier emails and confirms the Advance Shipping Notifications in SAP automatically.",
     r: "1,000+ Advance Shipping Notifications auto-confirmed a month, straight from supplier emails, with zero manual entry." },
-  { n: "100+", u: "integrations", t: "100+ integrations for the group platform",
+  { n: "100+", u: "interfaces", t: "100+ interfaces for the group platform",
     c: "GBM-One, the group S/4HANA platform, connects with CX, HR, finance and supplier systems.",
-    w: "Designed and delivered the integrations using SAP PI/PO, Integration Suite, OData, REST and EDI/IDoc, and owned the integration standards and patterns.",
-    r: "100+ integrations across CX, HR, finance and supplier systems." },
+    w: "Designed and delivered the interfaces on SAP PI/PO and Integration Suite: IDoc and EDI, RosettaNet, REST and OData APIs, and SFTP file transfers. Owned the integration standards and patterns.",
+    r: "100+ interfaces across CX, HR, finance and supplier systems." },
   { n: "3 MONTHS", u: "proof of concept", t: "Clean Core proof of concept with SAP",
     c: "A Clean Core proof of concept run with SAP, centred on the Receipt Application.",
     w: "Rebuilt the Receipt Application on SAP Build (CAP + UI5), Work Zone and Build Process RPA with AI.",
@@ -453,7 +479,7 @@ const LAND = [
   { id: "btp", x: 140, y: 210, w: 210, h: 66, t: "SAP BTP", s: "CAP · UI5 · Build", h3: "SAP BTP",
     p: "Clean-core target architecture: custom logic moved to SAP BTP (CAP, UI5, Build Process). The Clean Core proof of concept with SAP, delivered in 3 months, is now the baseline for every BTP extension." },
   { id: "is", x: 760, y: 210, w: 220, h: 66, t: "Integration Suite", s: "PI/PO · OData · REST", h3: "INTEGRATION SUITE",
-    p: "100+ integrations (SAP PI/PO, Integration Suite, OData, REST, EDI/IDoc) across CX, HR, finance and supplier systems, with owned integration standards and patterns." },
+    p: "100+ interfaces (IDoc/EDI, RosettaNet, REST and OData APIs, SFTP) on SAP PI/PO and Integration Suite, across CX, HR, finance and supplier systems, with owned integration standards and patterns." },
   { id: "cx", x: 290, y: 360, w: 240, h: 66, t: "SAP CX", s: "Sales Cloud · CPQ · Emarsys", h3: "SAP CX",
     p: "Sales Cloud · CPQ · Emarsys, under architecture oversight and governance of dedicated consultants. Revio, the revenue-intelligence AI, runs on SAP CX. Architecture lead behind the SAP Excellence Award, Transformation Award in Customer Experience." },
   { id: "ar", x: 620, y: 360, w: 220, h: 66, t: "Ariba · MM", s: "Sourcing & procurement", h3: "ARIBA · MM",
@@ -468,10 +494,11 @@ const JOBS = [
       "Lead the Vista AI program (1,000+ business users): Revio, revenue-intelligence AI on SAP CX with conversational answers, AI agents and management dashboards, live; NEXVIO, an AI assistant for S/4HANA, in build; SAP Joule deployed alongside.",
       "Delivered the AI email-to-ERP bot that auto-confirms 1,000+ Advance Shipping Notifications a month in SAP straight from supplier emails.",
       "Replaced licensed content archiving with an in-house DMS ($60K–100K saved a year); delivered SAP Build Work Zone and SAP IAG for access governance and segregation of duties.",
+      "Designed and built three internal portals hands-on: an asset tracking portal and a vendor management portal, both in UAT, and an approval and delegation portal, in build.",
       "Architecture lead behind the SAP Excellence Award, Transformation Award in Customer Experience (SAP Connect Day UAE 2026) and GBM's internal Best Team Award."] },
   { w: "May 2022 – Nov 2025", t: "SENIOR SAP SOLUTIONS ARCHITECT", o: "GBM (Gulf Business Machines) · Dubai, UAE",
     b: ["Led solution and integration architecture for GBM-One, the group S/4HANA platform, through its migration from on-premise S/4HANA to RISE with SAP Private Cloud.",
-      "Designed and delivered 100+ integrations (SAP PI/PO, Integration Suite, OData, REST, EDI/IDoc) across CX, HR, finance and supplier systems; owned integration standards and patterns.",
+      "Designed and delivered 100+ interfaces (IDoc/EDI, RosettaNet, REST and OData APIs, SFTP) on SAP PI/PO and Integration Suite across CX, HR, finance and supplier systems; owned integration standards and patterns.",
       "Ran the Clean Core proof of concept with SAP: Receipt Application rebuilt on SAP Build (CAP + UI5), Work Zone and Build Process RPA with AI in 3 months, now the baseline for every BTP extension."] },
   { w: "Jul 2020 – May 2022", t: "SAP SOLUTIONS ARCHITECT", o: "GBM (Gulf Business Machines) · Dubai, UAE",
     b: ["Took GBM-One (S/4HANA 1709, 9 business entities) from build to go-live during COVID, then stabilised and extended it; design authority for the development team."] },
